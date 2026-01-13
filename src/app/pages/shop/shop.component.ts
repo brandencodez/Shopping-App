@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CartService, CartItem, Product } from '../../services/cart.service';
 import { RouterLink } from '@angular/router';
+import { ProductService } from '../../services/product.service';
 
 @Component({
   selector: 'app-shop',
@@ -16,29 +17,25 @@ export class ShopComponent implements OnInit {
   showCart = false;
   notificationMessage = '';
 
-  constructor(private cartService: CartService) {}
+  constructor(
+    private cartService: CartService,
+    private productService: ProductService
+  ) {}
 
   ngOnInit(): void {
-    this.loadProducts();
-    this.updateCart();
+    this.loadProducts(); // From JSON Server
+    this.updateCart();   // From localStorage (cart is per-user)
   }
 
-  private isBrowser(): boolean {
-    return typeof window !== 'undefined' && typeof localStorage !== 'undefined';
-  }
-
+  // Load from API, not localStorage
   loadProducts(): void {
-    if (!this.isBrowser()) {
-      this.products = [];
-      return;
-    }
-    const stored = localStorage.getItem('products');
-    try {
-      this.products = stored ? JSON.parse(stored) : [];
-    } catch (e) {
-      console.error('Failed to parse products', e);
-      this.products = [];
-    }
+    this.productService.getProducts().subscribe(products => {
+      // Ensure all IDs are numbers (JSON Server sometimes returns strings)
+      this.products = products.map(p => ({
+        ...p,
+        id: Number(p.id)
+      }));
+    });
   }
 
   updateCart(): void {

@@ -1,10 +1,16 @@
 import { Injectable } from '@angular/core';
 
-export interface Product {
-  id: number;
+
+// Base product without ID (for creating new products)
+export interface NewProduct {
   name: string;
   price: number;
   description: string;
+}
+
+// Full product with ID (for existing products)
+export interface Product extends NewProduct {
+  id: number;
 }
 
 export interface CartItem extends Product {
@@ -44,11 +50,13 @@ export class CartService {
 
   // CREATE: Add a new product to cart (or increment if exists)
   addToCart(product: Product): void {
-    const existing = this.cart.find(item => item.id === product.id);
+    // Ensure product ID is a number (in case it comes as string from API)
+    const productId = Number(product.id);
+    const existing = this.cart.find(item => item.id === productId);
     if (existing) {
       existing.quantity += 1;
     } else {
-      this.cart.push({ ...product, quantity: 1 });
+      this.cart.push({ ...product, id: productId, quantity: 1 });
     }
     this.saveCart();
   }
@@ -59,7 +67,9 @@ export class CartService {
       this.removeFromCart(id);
       return;
     }
-    const item = this.cart.find(item => item.id === id);
+    // Ensure ID is number for comparison
+    const numericId = Number(id);
+    const item = this.cart.find(item => item.id === numericId);
     if (item) {
       item.quantity = quantity;
       this.saveCart();
@@ -68,7 +78,9 @@ export class CartService {
 
   // DELETE: Remove an item from cart by ID
   removeFromCart(id: number): void {
-    this.cart = this.cart.filter(item => item.id !== id);
+    // Ensure ID is number for comparison
+    const numericId = Number(id);
+    this.cart = this.cart.filter(item => item.id !== numericId);
     this.saveCart();
   }
 

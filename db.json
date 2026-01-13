@@ -1,0 +1,65 @@
+{
+  "products": [
+    {
+      "name": "Eggs",
+      "price": 4.8,
+      "description": "",
+      "id": 1
+    },
+    {
+      "name": "Milk",
+      "price": 4,
+      "description": "cow milk",
+      "id": 2
+    },
+    {
+      "name": "Sugar",
+      "price": 2.2,
+      "description": "",
+      "id": 3
+    },
+    {
+      "name": "Tea Powder",
+      "price": 3.45,
+      "description": "",
+      "id": 4
+    },
+    {
+      "name": "Bread",
+      "price": 2.8,
+      "description": "Whole wheat bread",
+      "id": 5
+    },
+    {
+      "name": "Shampoo",
+      "price": 4,
+      "description": "",
+      "id": 6
+    },
+    {
+      "name": "Hair oil",
+      "price": 4.5,
+      "description": "",
+      "id": 7
+    },
+    {
+      "name": "Sandwich",
+      "price": 8,
+      "description": "Chicken Sandwich",
+      "id": 8
+    },
+    {
+      "name": "Chicken",
+      "price": 12.25,
+      "description": "Whole chicken",
+      "id": 9
+    },
+    {
+      "name": "Sprite",
+      "price": 1.25,
+      "description": "cold drink",
+      "id": 10
+    }
+  ],
+  "orders": []
+}
