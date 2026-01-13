@@ -42,7 +42,7 @@ export class CartService {
     return [...this.cart];
   }
 
-  //  CREATE: Add a new product to cart (or increment if exists)
+  // CREATE: Add a new product to cart (or increment if exists)
   addToCart(product: Product): void {
     const existing = this.cart.find(item => item.id === product.id);
     if (existing) {
@@ -53,7 +53,7 @@ export class CartService {
     this.saveCart();
   }
 
-  //  UPDATE: Set new quantity for a cart item
+  // UPDATE: Set new quantity for a cart item
   updateQuantity(id: number, quantity: number): void {
     if (quantity < 1) {
       this.removeFromCart(id);
@@ -72,7 +72,7 @@ export class CartService {
     this.saveCart();
   }
 
-  //  DELETE: Clear entire cart
+  // DELETE: Clear entire cart
   clearCart(): void {
     this.cart = [];
     this.saveCart();
